@@ -1,0 +1,51 @@
+
+print("===================================")
+print("       STUDENT BUNK METER")
+print("===================================")
+
+try:
+    total = int(input("Enter total classes conducted: "))
+    attended = int(input("Enter classes attended: "))
+    required = float(input("Enter required attendance percentage (default 75): ") or 75)
+
+    if total <= 0:
+        print("Total classes must be greater than zero.")
+
+    elif attended < 0 or attended > total:
+        print("Invalid attendance details.")
+
+    elif required <= 0 or required > 100:
+        print("Required percentage must be between 0 and 100.")
+
+    else:
+        percentage = (attended / total) * 100
+
+        print("\n========== ATTENDANCE REPORT ==========")
+        print(f"Total Classes     : {total}")
+        print(f"Classes Attended  : {attended}")
+        print(f"Attendance        : {percentage:.2f}%")
+        print(f"Required           : {required:.2f}%")
+
+        if percentage >= required:
+            bunkable = int(
+                (attended * 100 / required) - total
+            )
+
+            print("\nYou can bunk approximately",
+                  bunkable, "more classes.")
+
+        else:
+            needed = 0
+
+            while ((attended + needed) /
+                   (total + needed)) * 100 < required:
+                needed += 1
+
+            print("\nYou must attend", needed,
+                  "consecutive classes to reach",
+                  required, "% attendance.")
+
+        print("======================================")
+
+except ValueError:
+    print("Please enter valid numbers.")
